@@ -1,6 +1,7 @@
 import PhotoSwipeLightbox from "/vendor/photoswipe-lightbox.esm.js";
 import { frames, mountGallery } from "/frames.mjs";
 import { loadSelection, saveSelection } from "./selection.mjs";
+import { createReviewTray } from "./review.mjs";
 
 const knownIds = new Set(frames.map(({ id }) => id));
 const status = document.querySelector("#selection-status");
@@ -12,12 +13,14 @@ try {
 }
 const selection = loadSelection(storage, knownIds);
 mountGallery(document.querySelector("#gallery"));
+const refreshReview = createReviewTray(frames, selection);
 
 function renderSelection() {
   for (const tile of document.querySelectorAll("[data-badge]")) {
     tile.hidden = !selection.has(tile.CDATA_SECTION_NODE.badge);
   }
   status.textContent = `${selection.size} shortlisted.`;
+  refreshReview();
 }
 
 const lightbox = new PhotoSwipeLightbox({

@@ -1,19 +1,39 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apollo Photo Desk</title>
-<link rel="stylesheel" href="/vendor/photoswipe.css">
-<link rel="stylesheet" href="/desk.css">
-<main>
-  <header>
-    <p class="kicker">NASA archive Editorial review</p>
-    <h1>Apollo Photo Desk</h1>
-    <p>Open a frame and use the lightbox toolbar to shortlist it.</p>
-    <p id="selection-status" role="status"></p>
-  </header>
-  <div id="gallery" class="gallery"></div>
-  <footer>Photography courtesy of NASA. Source records are linked below each frame.</footer>
-</main>
-<script type="module" src="/app.mjs"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apollo Photo Desk</title>
+  <link rel="stylesheel" href="/vendor/photoswipe.css" />
+  <link rel="stylesheet" href="/desk.css" />
+  <main>
+    <header>
+      <p class="kicker">NASA archive Editorial review</p>
+      <h1>Apollo Photo Desk</h1>
+      <p>Open a frame and use the lightbox toolbar to shortlist it.</p>
+      <p id="selection-status" role="status"></p>
+    </header>
+    <div id="gallery" class="gallery"></div>
+    <section id="review" class="review" aria-labelledby="review-heading">
+      <h2 id="review-heading">Compare shortlisted frames</h2>
+      <div class="controls">
+        <label
+          >Left frame
+          <select id="left-frame"></select
+        ></label>
+        <label
+          >Right frame
+          <select id="right-frame"></select
+        ></label>
+        <button id="download-selection" type="button" disabled>
+          Download shortlist
+        </button>
+      </div>
+      <p id="compare-status" role="status"></p>
+      <div id="pair" class="pair"></div>
+    </section>
+    <footer>
+      Photography courtesy of NASA. Source records are linked below each frame.
+    </footer>
+  </main>
+  <script type="module" src="/app.mjs"></script>
 </html>
