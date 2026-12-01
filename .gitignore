@@ -30,3 +30,4 @@ website/dist/
 .vscode
 .node-version
 .sass-cache/
+.workshop/
